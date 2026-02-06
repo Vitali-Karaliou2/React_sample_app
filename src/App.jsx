@@ -7,9 +7,7 @@ export default function App() {
 
     return (
       <div className="App">
-        <PostItem/>
-        <PostItem/>
-        <PostItem/>
+        <PostItem value="222" item = {{id: 0}} number ={10}/>
       </div>
     );
 }
