@@ -15,8 +15,8 @@ export default function App() {
     
     return (
       <div className="App">
-        {posts.map(post => 
-          <PostItem post={post}/>
+        {posts.map(postItem => 
+          <PostItem post={postItem}/>
         )}
       </div>
     );
