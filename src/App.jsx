@@ -15,8 +15,9 @@ export default function App() {
     
     return (
       <div className="App">
+        <h1 style={{textAlign: 'center'}}>Список постов</h1>        
         {posts.map(postItem => 
-          <PostItem post={postItem}/>
+          <PostItem post={postItem} key={postItem.id}/>
         )}
       </div>
     );
