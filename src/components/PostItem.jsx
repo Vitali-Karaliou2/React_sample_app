@@ -2,7 +2,6 @@ import '../../styles/App.css';
 
 export default function PostItem(props) {    
 
-    console.log(props); 
     console.log('PostItem component rendered at:   ', new Date().toISOString());
 
     return (
