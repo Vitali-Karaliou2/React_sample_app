@@ -1,6 +1,6 @@
 import PostItem from './PostItem';
 
-export default function PostList(props) {
+export default function PostList({posts}) {
 
     console.log('PostList component rendered at:   ', new Date().toISOString());
 
@@ -9,7 +9,7 @@ export default function PostList(props) {
         <h1 style={{textAlign: 'center'}}>
             Список постов
         </h1>
-        {props.posts.map(postItem => 
+        {posts.map(postItem => 
           <PostItem post={postItem} key={postItem.id}/>
         )}
     </div>
