@@ -26,9 +26,14 @@ export default function App() {
     
     return (
       <div className="App">
+        <form>
+          <input type="text" placeholder='Название поста'/>
+          <input type="text" placeholder='Описание поста'/>
+          <button>Создать пост</button>
+        </form>
         <PostList posts={posts2} title='Frontend'/>
         <PostList posts={posts1} title='Backend'/>
         <PostList posts={posts3} title='Databases'/>
       </div>
     )
-}   
+}
