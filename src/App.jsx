@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import '../styles/App.css';
+import MyButton from './components/ui/button/MyButton';
 
 import PostList from './components/PostList';
 
@@ -29,7 +30,7 @@ export default function App() {
         <form>
           <input type="text" placeholder='Название поста'/>
           <input type="text" placeholder='Описание поста'/>
-          <button>Создать пост</button>
+          <MyButton>Создать пост</MyButton>
         </form>
         <PostList posts={posts2} title='Frontend'/>
         <PostList posts={posts1} title='Backend'/>
