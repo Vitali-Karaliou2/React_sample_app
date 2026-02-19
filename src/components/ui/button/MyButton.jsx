@@ -5,7 +5,7 @@ export default function MyButton({children, ...props}) {
     console.log('MyButton component rendered at:   ', new Date().toISOString());    
 
     return (
-        <button className = {classes.myBtn}>
+        <button {...props} className = {classes.myBtn}>
             {children}
         </button>
     );
