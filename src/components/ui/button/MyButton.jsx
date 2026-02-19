@@ -1,13 +1,12 @@
 import classes from './MyButton.module.css'
 
-export default function MyButton(props) {
+export default function MyButton({children, ...props}) {
 
-    // Чтобы убедиться, что у props есть свойство children
-    console.log(props); 
-    
+    console.log('MyButton component rendered at:   ', new Date().toISOString());    
+
     return (
         <button className = {classes.myBtn}>
-            {props.children}
+            {children}
         </button>
     );
 }
