@@ -26,42 +26,46 @@ export default function App() {
       { id: 8, title: 'Oracle', body: 'Oracle Description' } 
     ]); 	
     
-    const [title, setTitle] = useState("");
-    const [body, setBody] = useState("");
+    const [post, setPost] = useState ({title: '', body: ''});
     
     const addNewPost = (event) => {
-    event?.preventDefault();
+      event?.preventDefault();
   
-    // ✅ Проверяем, что поля не пустые
-    if (!title.trim() || !body.trim()) {
-      alert('Заполните все поля!');
-      return;
-    }
+      // ✅ Проверяем, что поля не пустые
+      if (!post.title.trim() || !post.body.trim()) {
+        alert('Заполните все поля!');
+        return;
+      }
   
-    const newPost = {
-      id: Date.now(),   
-      title: title.trim(), 
-      body: body.trim() 
-    };
+      const newPost = {
+        id: Date.now(),   
+        title: post.title.trim(), 
+        body: post.body.trim() 
+      };
 
-    setPosts1([...posts1, newPost]);
-    setTitle('');
-    setBody('');
-  };
+      setPosts1([...posts1, newPost]);
+      setPost({ title: '', body: '' }); // ✅ Очищаем форму  
+    };
 
     return (
       <div className="App">
         <form>
           <MyInput 
-            value={title}
+            value={post.title}
             type="text" 
-            onChange = {(event) => setTitle(event.target.value)}
+            onChange={event => setPost({
+              ...post, // ✅ Правильный spread синтаксис
+              title: event.target.value 
+          })}
             placeholder='Название поста'
           />
           <MyInput 
-            value={body}
+            value={post.body}
             type="text" 
-            onChange = {(event) => setBody(event.target.value) }
+            onChange={event => setPost({
+              ...post, // ✅ Правильный spread синтаксис  
+              body: event.target.value
+            })}
             placeholder='Описание поста'/>
           <MyButton onClick = {addNewPost}>Создать пост</MyButton>
         </form>
