@@ -1,15 +1,15 @@
 import '../../styles/App.css';
 
-export default function PostItem({post}) {    
+export default function PostItem(props) {    
 
     console.log('PostItem component rendered at:   ', new Date().toISOString());
 
     return (
         <div className="post">
           <div className="post__content">
-            <strong>{post.id}. {post.title}</strong>
+            <strong>{props.number}. {props.post.title}</strong>
             <div>
-              {post.body}
+              {props.post.body}
             </div>
           </div>
           <div className="post__btns">
