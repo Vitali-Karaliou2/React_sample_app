@@ -26,11 +26,13 @@ export default function App() {
       { id: 8, title: 'Oracle', body: 'Oracle Description' } 
     ]) 	
     
-    const [title, setTitle] = useState("Начальное состояние")
+    const [title, setTitle] = useState("")
+    const [body, setBody] = useState("")
 
     const addNewPost = (event) => {
       event.preventDefault();
-      console.log({title});      
+      console.log({title});   
+      console.log({body});
      }
 
     return (
@@ -42,7 +44,11 @@ export default function App() {
             onChange = {(event) => setTitle(event.target.value)}
             placeholder='Название поста'
           />
-          <MyInput type="text" placeholder='Описание поста'/>
+          <MyInput 
+            value={body}
+            type="text" 
+            onChange = {(event) => setBody(event.target.value) }
+            placeholder='Описание поста'/>
           <MyButton onClick = {addNewPost}>Создать пост</MyButton>
         </form>
         <PostList posts={posts2} title='Frontend'/>
