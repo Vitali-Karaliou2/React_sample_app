@@ -26,12 +26,24 @@ export default function App() {
       { id: 8, title: 'Oracle', body: 'Oracle Description' } 
     ]) 	
     
+    const [title, setTitle] = useState("Начальное состояние")
+
+    const addNewPost = (event) => {
+      event.preventDefault();
+      console.log({title});      
+     }
+
     return (
       <div className="App">
         <form>
-          <MyInput type="text" placeholder='Название поста'/>
+          <MyInput 
+            value={title}
+            type="text" 
+            onChange = {(event) => setTitle(event.target.value)}
+            placeholder='Название поста'
+          />
           <MyInput type="text" placeholder='Описание поста'/>
-          <MyButton>Создать пост</MyButton>
+          <MyButton onClick = {addNewPost}>Создать пост</MyButton>
         </form>
         <PostList posts={posts2} title='Frontend'/>
         <PostList posts={posts1} title='Backend'/>
