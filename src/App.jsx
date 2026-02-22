@@ -49,7 +49,8 @@ export default function App() {
 
     return (
       <div className="App">
-        <form>
+
+        <form onSubmit={addNewPost}>
           <MyInput 
             value={post.title}
             type="text" 
@@ -67,8 +68,9 @@ export default function App() {
               body: event.target.value
             })}
             placeholder='Описание поста'/>
-          <MyButton onClick = {addNewPost}>Создать пост</MyButton>
+          <MyButton type="submit">Создать пост</MyButton>
         </form>
+
         <PostList posts={posts2} title='Frontend'/>
         <PostList posts={posts1} title='Backend'/>
         <PostList posts={posts3} title='Databases'/>
