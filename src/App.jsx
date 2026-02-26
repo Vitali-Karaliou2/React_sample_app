@@ -2,6 +2,7 @@ import { useState } from 'react';
 import '../styles/App.css';
 import PostForm from './components/ui/PostForm';
 import PostList from './components/PostList';
+import MySelect from './components/ui/select/MySelect';
 
 export default function App() {    
 
@@ -13,6 +14,8 @@ export default function App() {
       { id: 3, title: 'C#', body: 'C# Description' } 
     ]); 
 
+    const [selectedSort, setSelectedSort] = useState(); 
+
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
     }
@@ -21,12 +24,29 @@ export default function App() {
       setPosts(posts.filter((p) => p.id !== post.id));
     }
 
+    const sortPosts = (sort) => {
+      setSelectedSort(sort); 
+      setPosts([...posts].sort((a,b) => a[sort].localeCompare(b[sort])));
+    }
+
     return (
       <div className="App">
-        <PostForm createNewPost = {createPost}/>
-        {posts.length > 0 
-        ? <PostList removePost={removePost}  posts={posts} title='Backend'/>
-        : <h1 style={{textAlign: 'center'}}>Посты не найдены</h1> }
+          <PostForm createNewPost = {createPost}/>
+          <hr style={{margin: '15px 0'}}/>
+          <div>
+            <MySelect
+                value={selectedSort}
+                onChange={sortPosts}
+                defaultValue = "Сортировка"
+                options = {[
+                  {value: 'title', name: 'По названию'},
+                  {value: 'body', name: 'По описанию'},
+                ]}
+            />
+          </div>
+          {posts.length > 0 
+            ? <PostList removePost={removePost}  posts={posts} title='Backend'/>
+            : <h1 style={{textAlign: 'center'}}>Посты не найдены</h1> }
       </div>
     );
 }
