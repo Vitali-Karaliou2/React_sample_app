@@ -24,7 +24,9 @@ export default function App() {
     return (
       <div className="App">
         <PostForm createNewPost = {createPost}/>
-        <PostList removePost={removePost}  posts={posts} title='Backend'/>
+        {posts.length > 0 
+        ? <PostList removePost={removePost}  posts={posts} title='Backend'/>
+        : <h1 style={{textAlign: 'center'}}>Посты не найдены</h1> }
       </div>
     );
 }
