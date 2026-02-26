@@ -7,33 +7,24 @@ export default function App() {
 
     console.log('App component rendered at:   ', new Date().toISOString());
 
-    const [posts1, setPosts1] = useState([
+    const [posts, setPosts] = useState([
       { id: 1, title: 'Java', body: 'Java Description' }, 
       { id: 2, title: 'Python', body: 'Python Description' }, 
       { id: 3, title: 'C#', body: 'C# Description' } 
     ]); 
 
-    const [posts2, setPosts2] = useState ([
-      { id: 4, title: 'Javascript', body: 'Javascript Description' }, 
-      { id: 5, title: 'Typescript', body: 'Typescript Description' }, 
-      { id: 6, title: 'React', body: 'React Description' }       
-    ]) 
-
-    const [posts3, setPosts3] = useState ([
-      { id: 7, title: 'MS SQL Server', body: 'MS SQL Server Description' }, 
-      { id: 8, title: 'Oracle', body: 'Oracle Description' } 
-    ])  
-
     const createPost = (newPost) => {
-      setPosts1( [...posts1, newPost ] );
+      setPosts( [...posts, newPost ] );
+    }
+
+    const removePost = (post) => {
+      setPosts(posts.filter((p) => p.id !== post.id));
     }
 
     return (
       <div className="App">
         <PostForm createNewPost = {createPost}/>
-        <PostList posts={posts2} title='Frontend'/>
-        <PostList posts={posts1} title='Backend'/>
-        <PostList posts={posts3} title='Databases'/>
+        <PostList removePost={removePost}  posts={posts} title='Backend'/>
       </div>
     );
 }

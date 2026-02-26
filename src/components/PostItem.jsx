@@ -1,4 +1,5 @@
 import '../../styles/App.css';
+import MyButton from './ui/button/MyButton';
 
 export default function PostItem(props) {    
 
@@ -13,7 +14,9 @@ export default function PostItem(props) {
             </div>
           </div>
           <div className="post__btns">
-            <button>Удалить</button>
+            <MyButton onClick={()=>props.removePost(props.post)}>
+              Удалить
+            </MyButton>
           </div>
         </div>
     );

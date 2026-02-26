@@ -1,6 +1,6 @@
 import PostItem from './PostItem';
 
-export default function PostList({posts, title}) {
+export default function PostList({posts, title, removePost}) {
 
     console.log('PostList component rendered at:   ', new Date().toISOString());
 
@@ -10,7 +10,12 @@ export default function PostList({posts, title}) {
             {title}
         </h1>
         {posts.map((post, index) => 
-          <PostItem number={index+1} post={post} key={post.id}/>
+          <PostItem 
+            removePost={removePost} 
+            number={index+1} 
+            post={post} 
+            key={post.id}
+          />
         )}
     </div>
   );
