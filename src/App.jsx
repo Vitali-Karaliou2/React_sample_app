@@ -3,10 +3,10 @@ import '../styles/App.css';
 import PostForm from './components/ui/PostForm';
 import PostList from './components/PostList';
 import MySelect from './components/ui/select/MySelect';
+import MyInput from './components/ui/input/MyInput';
 
 export default function App() {    
 
-    console.log('App component rendered at:   ', new Date().toISOString());
     // console.log('App component rendered at:   ', new Date().toISOString());
 
     const [posts, setPosts] = useState([
@@ -16,6 +16,17 @@ export default function App() {
     ]); 
 
     const [selectedSort, setSelectedSort] = useState(); 
+    const [searchQuery, setSearchQuery] = useState();
+
+    function getSortedPosts() {
+      console.log('Отработала функция getSortedPosts() at:   ', new Date().toISOString());  // Временная вставка!
+      if (selectedSort) {
+        return [...posts].sort((a,b) => a[selectedSort].localeCompare(b[selectedSort]));
+      }
+      return posts;       
+    }
+
+    const sortedPosts = getSortedPosts();
 
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
@@ -27,12 +38,16 @@ export default function App() {
 
     const sortPosts = (sort) => {
       setSelectedSort(sort); 
-      setPosts([...posts].sort((a,b) => a[sort].localeCompare(b[sort])));
     }
 
     return (
       <div className="App">
           <PostForm createNewPost = {createPost}/>
+          <MyInput
+            value={searchQuery}           
+            onChange={event => setSearchQuery(event.target.value)}
+            placeholder = "Поиск..." >
+          </MyInput>
           <hr style={{margin: '15px 0'}}/>
           <div>
             <MySelect
@@ -46,7 +61,7 @@ export default function App() {
             />
           </div>
           {posts.length > 0 
-            ? <PostList removePost={removePost}  posts={posts} title='Backend'/>
+            ? <PostList removePost={removePost}  posts={sortedPosts} title='Backend'/>
             : <h1 style={{textAlign: 'center'}}>Посты не найдены</h1> }
       </div>
     );
