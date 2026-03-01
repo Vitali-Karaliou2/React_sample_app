@@ -2,7 +2,7 @@ import PostItem from './PostItem';
 
 export default function PostList({posts, title, removePost}) {
 
-    console.log('PostList component rendered at:   ', new Date().toISOString());
+    // console.log('PostList component rendered at:   ', new Date().toISOString());
 
     return (
     <div>

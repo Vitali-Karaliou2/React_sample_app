@@ -3,7 +3,7 @@ import MyButton from './ui/button/MyButton';
 
 export default function PostItem(props) {    
 
-    console.log('PostItem component rendered at:   ', new Date().toISOString());
+    // console.log('PostItem component rendered at:   ', new Date().toISOString());
 
     return (
         <div className="post">

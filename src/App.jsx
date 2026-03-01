@@ -7,6 +7,7 @@ import MySelect from './components/ui/select/MySelect';
 export default function App() {    
 
     console.log('App component rendered at:   ', new Date().toISOString());
+    // console.log('App component rendered at:   ', new Date().toISOString());
 
     const [posts, setPosts] = useState([
       { id: 1, title: 'Java', body: 'Java Description' }, 

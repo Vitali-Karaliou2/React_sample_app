@@ -4,7 +4,7 @@ import MyButton from './button/MyButton';
 
 export default function PostForm({createNewPost}) {
 
-    console.log('PostForm component rendered at:   ', new Date().toISOString());    
+    // console.log('PostForm component rendered at:   ', new Date().toISOString());    
 
     const [post, setPost] = useState ({title: '', body: ''});
         

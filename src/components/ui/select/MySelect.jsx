@@ -1,6 +1,6 @@
 export default function MySelect({options, defaultValue, value, onChange}) {
 
-    console.log('MySelect component rendered at:   ', new Date().toISOString());    
+    // console.log('MySelect component rendered at:   ', new Date().toISOString());    
 
     return (
         <select
