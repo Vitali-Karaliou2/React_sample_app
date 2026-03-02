@@ -18,22 +18,19 @@ export default function App() {
     const [selectedSort, setSelectedSort] = useState(); 
     const [searchQuery, setSearchQuery] = useState();
 
-    function getSortedPosts(posts, selectedSort) {
-      console.log('Отработала функция getSortedPosts()');
+    const sortedPosts = useMemo( () => {
+      console.log('Отработала функция сортировки массива постов');
       if (selectedSort) {
-        return [...posts].sort((a,b) => 
-           a[selectedSort].localeCompare(b[selectedSort]));
+        return [...posts].sort((a,b) =>  
+                a[selectedSort].localeCompare(b[selectedSort]));
       }
       return posts;       
-    }
-
-    const sortedPosts = useMemo(() => 
-      getSortedPosts(posts, selectedSort), [selectedSort, posts]
-    );
-
+    }, [ selectedSort, posts]);   
+    
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
     }
+
 
     const removePost = (post) => {
       setPosts(posts.filter((p) => p.id !== post.id));
