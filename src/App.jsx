@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import '../styles/App.css';
 import PostForm from './components/ui/PostForm';
 import PostList from './components/PostList';
@@ -18,15 +18,18 @@ export default function App() {
     const [selectedSort, setSelectedSort] = useState(); 
     const [searchQuery, setSearchQuery] = useState();
 
-    function getSortedPosts() {
-      console.log('Отработала функция getSortedPosts() at:   ', new Date().toISOString());  // Временная вставка!
+    function getSortedPosts(posts, selectedSort) {
+      console.log('Отработала функция getSortedPosts()');
       if (selectedSort) {
-        return [...posts].sort((a,b) => a[selectedSort].localeCompare(b[selectedSort]));
+        return [...posts].sort((a,b) => 
+           a[selectedSort].localeCompare(b[selectedSort]));
       }
       return posts;       
     }
 
-    const sortedPosts = getSortedPosts();
+    const sortedPosts = useMemo(() => 
+      getSortedPosts(posts, selectedSort), [selectedSort, posts]
+    );
 
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
