@@ -15,8 +15,8 @@ export default function App() {
       { id: 3, title: 'C#', body: 'C# Description' } 
     ]); 
 
-    const [selectedSort, setSelectedSort] = useState(); 
-    const [searchQuery, setSearchQuery] = useState();
+    const [selectedSort, setSelectedSort] = useState(''); 
+    const [searchQuery, setSearchQuery] = useState('');
 
     const sortedPosts = useMemo( () => {
       console.log('Отработала функция сортировки массива постов');
@@ -30,7 +30,6 @@ export default function App() {
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
     }
-
 
     const removePost = (post) => {
       setPosts(posts.filter((p) => p.id !== post.id));
