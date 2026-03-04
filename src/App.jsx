@@ -47,13 +47,11 @@ export default function App() {
             setFilter={setFilter}
           />  
 
-          {sortedAndSearchedPosts.length > 0 
-            ? <PostList 
-                removePost={removePost}  
-                posts={sortedAndSearchedPosts} 
-                title='Backend'
-              />
-            : <h1 style={{textAlign: 'center'}}>Посты не найдены</h1> }
+          <PostList 
+            removePost={removePost} 
+            posts={sortedAndSearchedPosts} 
+            title='Backend'
+          />
       </div>
     );
 }

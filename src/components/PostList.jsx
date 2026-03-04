@@ -4,6 +4,14 @@ export default function PostList({posts, title, removePost}) {
 
     // console.log('PostList component rendered at:   ', new Date().toISOString());
 
+    if (!posts.length) {
+      return (
+        <h1 style={{textAlign: 'center'}}>
+          Посты не найдены
+        </h1>
+      )
+    }  
+
     return (
     <div>
         <h1 style={{textAlign: 'center'}}>
