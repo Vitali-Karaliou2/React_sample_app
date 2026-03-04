@@ -26,6 +26,11 @@ export default function App() {
       }
       return posts;       
     }, [ selectedSort, posts]);   
+
+    const sortedAndSearchedPosts = useMemo( () => { 
+      return sortedPosts.filter(post =>  
+         post.title.toLowerCase().includes(searchQuery.toLowerCase())); 
+    }, [searchQuery, sortedPosts]);  
     
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
@@ -59,8 +64,8 @@ export default function App() {
                 ]}
             />
           </div>
-          {posts.length > 0 
-            ? <PostList removePost={removePost}  posts={sortedPosts} title='Backend'/>
+          {sortedAndSearchedPosts.length > 0 
+            ? <PostList removePost={removePost}  posts={sortedAndSearchedPosts} title='Backend'/>
             : <h1 style={{textAlign: 'center'}}>Посты не найдены</h1> }
       </div>
     );
