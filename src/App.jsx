@@ -3,7 +3,9 @@ import '../styles/App.css';
 
 import PostList from './components/PostList';
 import PostForm from './components/ui/PostForm';
+import MyModal from './components/ui/MyModal/MyModal';
 import PostFilter from './components/PostFilter';
+import MyButton from './components/ui/button/MyButton';
 
 export default function App() {    
 
@@ -16,6 +18,7 @@ export default function App() {
     ]); 
 
     const [filter, setFilter] = useState({sort: '', query: ''});
+    const [modal, setModal] = useState(false);
 
     const sortedPosts = useMemo( () => {
       console.log('Отработала функция сортировки массива постов');
@@ -33,6 +36,7 @@ export default function App() {
     
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
+      setModal(false);
     }
 
     const removePost = (post) => {
@@ -41,7 +45,14 @@ export default function App() {
 
     return (
       <div className="App">
-          <PostForm createNewPost = {createPost}/>
+          <MyButton style={{marginTop: 30}} onClick={() => setModal(true)}>
+            Создать пост
+          </MyButton>
+
+          <MyModal visible={modal} setVisible={setModal}>
+            <PostForm createNewPost={createPost}/>
+          </MyModal>
+
           <PostFilter
             filter={filter} 
             setFilter={setFilter}
