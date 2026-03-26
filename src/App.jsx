@@ -7,6 +7,7 @@ import MyModal from './components/ui/MyModal/MyModal';
 import PostFilter from './components/PostFilter';
 import MyButton from './components/ui/button/MyButton';
 import { usePosts } from './hooks/usePosts';
+import axios from 'axios';
 
 export default function App() {    
 
@@ -16,6 +17,11 @@ export default function App() {
     const [filter, setFilter] = useState({sort: '', query: ''});
     const [modal, setModal] = useState(false);
     const sortedAndSearchedPosts = usePosts(posts, filter.sort, filter.query);
+
+    async function fetchPosts() {
+      const response = await axios.get('https://jsonplaceholder.typicode.com/posts');
+      setPosts(response.data);
+    } 
    
     const createPost = (newPost) => {
       setPosts( [...posts, newPost ] );
@@ -28,6 +34,7 @@ export default function App() {
 
     return (
       <div className="App">
+          <button onClick={fetchPosts}>GET POSTS</button>
           <MyButton style={{marginTop: 30}} onClick={() => setModal(true)}>
             Создать пост
           </MyButton>
@@ -44,7 +51,7 @@ export default function App() {
           <PostList 
             removePost={removePost} 
             posts={sortedAndSearchedPosts} 
-            title='Backend'
+            title='Posts from jsonplaceholder.typicode.com'
           />
       </div>
     );
