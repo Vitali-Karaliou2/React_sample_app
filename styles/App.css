@@ -20,4 +20,36 @@
     margin-top: 15px;
     justify-content: space-between;
     align-items: center;
+    will-change: transform, opacity;
+}
+
+.post--enter {
+    animation: postIn 300ms ease-out both;
+}
+
+.post--exit {
+    animation: postOut 300ms ease-out both;
+    pointer-events: none;
+}
+
+@keyframes postIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes postOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
 }
