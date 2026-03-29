@@ -7,7 +7,8 @@ import MyModal from './components/ui/MyModal/MyModal';
 import PostFilter from './components/PostFilter';
 import MyButton from './components/ui/button/MyButton';
 import { usePosts } from './hooks/usePosts';
-import axios from 'axios';
+import PostService from './API/PostService';
+
 
 export default function App() {    
 
@@ -23,8 +24,8 @@ export default function App() {
     }, []); 
 
     async function fetchPosts() {
-      const response = await axios.get('https://jsonplaceholder.typicode.com/posts');
-      setPosts(response.data);
+      const posts = await PostService.getAll(); 
+      setPosts(posts);
     } 
    
     const createPost = (newPost) => {
