@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import '../styles/App.css';
 
 import PostList from './components/PostList';
@@ -17,6 +17,10 @@ export default function App() {
     const [filter, setFilter] = useState({sort: '', query: ''});
     const [modal, setModal] = useState(false);
     const sortedAndSearchedPosts = usePosts(posts, filter.sort, filter.query);
+
+    useEffect( () => {
+        fetchPosts();
+    }, []); 
 
     async function fetchPosts() {
       const response = await axios.get('https://jsonplaceholder.typicode.com/posts');
