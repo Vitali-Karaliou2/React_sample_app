@@ -1,30 +1,23 @@
 import PostItem from './PostItem';
 
-export default function PostList({posts, title, removePost}) {
+export default function PostList({ posts, title, removePost }) {
+  // console.log('PostList component rendered at:   ', new Date().toISOString());
 
-    // console.log('PostList component rendered at:   ', new Date().toISOString());
+  if (!posts.length) {
+    return <h1 style={{ textAlign: 'center' }}>Посты не найдены</h1>;
+  }
 
-    if (!posts.length) {
-      return (
-        <h1 style={{textAlign: 'center'}}>
-          Посты не найдены
-        </h1>
-      )
-    }  
-
-    return (
+  return (
     <div>
-        <h1 style={{textAlign: 'center'}}>
-            {title}
-        </h1>
-        {posts.map((post, index) => 
-          <PostItem 
-            removePost={removePost} 
-            number={index+1} 
-            post={post} 
-            key={post.id}
-          />
-        )}
+      <h1 style={{ textAlign: 'center' }}>{title}</h1>
+      {posts.map((post, index) => (
+        <PostItem
+          removePost={removePost}
+          number={index + 1}
+          post={post}
+          key={post.id}
+        />
+      ))}
     </div>
   );
 }

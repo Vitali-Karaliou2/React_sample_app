@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import '../styles/App.css';
 
 import PostList from './components/PostList';
@@ -9,55 +9,59 @@ import MyButton from './components/ui/button/MyButton';
 import { usePosts } from './hooks/usePosts';
 import { PostService } from './API/PostService';
 
+export default function App() {
+  // console.log('App component rendered at:   ', new Date().toISOString());
 
-export default function App() {    
+  const [posts, setPosts] = useState([]);
+  const [filter, setFilter] = useState({ sort: '', query: '' });
+  const [modal, setModal] = useState(false);
+  const sortedAndSearchedPosts = usePosts(posts, filter.sort, filter.query);
 
-    // console.log('App component rendered at:   ', new Date().toISOString());
+  const fetchPosts = useCallback(async () => {
+    const data = await PostService.getAll();
+    setPosts(data);
+  }, []);
 
-    const [posts, setPosts] = useState([]); 
-    const [filter, setFilter] = useState({sort: '', query: ''});
-    const [modal, setModal] = useState(false);
-    const sortedAndSearchedPosts = usePosts(posts, filter.sort, filter.query);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const data = await PostService.getAll();
+      if (!cancelled) {
+        setPosts(data);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-    useEffect( () => {
-        fetchPosts();
-    }, []); 
+  const createPost = (newPost) => {
+    setPosts([...posts, newPost]);
+    setModal(false);
+  };
 
-    async function fetchPosts() {
-      const posts = await PostService.getAll(); 
-      setPosts(posts);
-    } 
-   
-    const createPost = (newPost) => {
-      setPosts( [...posts, newPost ] );
-      setModal(false);
-    }
+  const removePost = (post) => {
+    setPosts(posts.filter((p) => p.id !== post.id));
+  };
 
-    const removePost = (post) => {
-      setPosts(posts.filter((p) => p.id !== post.id));
-    }
+  return (
+    <div className="App">
+      <button onClick={fetchPosts}>GET POSTS</button>
+      <MyButton style={{ marginTop: 30 }} onClick={() => setModal(true)}>
+        Создать пост
+      </MyButton>
 
-    return (
-      <div className="App">
-          <button onClick={fetchPosts}>GET POSTS</button>
-          <MyButton style={{marginTop: 30}} onClick={() => setModal(true)}>
-            Создать пост
-          </MyButton>
+      <MyModal visible={modal} setVisible={setModal}>
+        <PostForm createNewPost={createPost} />
+      </MyModal>
 
-          <MyModal visible={modal} setVisible={setModal}>
-            <PostForm createNewPost={createPost}/>
-          </MyModal>
+      <PostFilter filter={filter} setFilter={setFilter} />
 
-          <PostFilter
-            filter={filter} 
-            setFilter={setFilter}
-          />  
-
-          <PostList 
-            removePost={removePost} 
-            posts={sortedAndSearchedPosts} 
-            title='Posts from jsonplaceholder.typicode.com'
-          />
-      </div>
-    );
+      <PostList
+        removePost={removePost}
+        posts={sortedAndSearchedPosts}
+        title="Posts from jsonplaceholder.typicode.com"
+      />
+    </div>
+  );
 }

@@ -1,18 +1,16 @@
-export default function MySelect({options, defaultValue, value, onChange}) {
+export default function MySelect({ options, defaultValue, value, onChange }) {
+  // console.log('MySelect component rendered at:   ', new Date().toISOString());
 
-    // console.log('MySelect component rendered at:   ', new Date().toISOString());    
-
-    return (
-        <select
-            value = {value}
-            onChange = {event => onChange(event.target.value)}
-        >
-           <option disabled value="">{defaultValue}</option>
-            { options.map(option => 
-                <option key = {option.value} value = {option.value}>
-                    {option.name}
-                </option>    
-            )}
-        </select>
-    );
+  return (
+    <select value={value} onChange={(event) => onChange(event.target.value)}>
+      <option disabled value="">
+        {defaultValue}
+      </option>
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.name}
+        </option>
+      ))}
+    </select>
+  );
 }
