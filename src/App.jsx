@@ -7,7 +7,7 @@ import MyModal from './components/ui/MyModal/MyModal';
 import PostFilter from './components/PostFilter';
 import MyButton from './components/ui/button/MyButton';
 import { usePosts } from './hooks/usePosts';
-import PostService from './API/PostService';
+import { PostService } from './API/PostService';
 
 
 export default function App() {    

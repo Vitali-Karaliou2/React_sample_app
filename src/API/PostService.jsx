@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-export default class PostService {
-    static async getAll() {
+export const PostService = {
+    async getAll() {
         try {
             const response = await axios.get('https://jsonplaceholder.typicode.com/posts');
             return response.data;
@@ -10,7 +10,4 @@ export default class PostService {
             return [];
         }
     }
-}
-
-// Использование:
-const posts = await PostService.getAll();
+};
