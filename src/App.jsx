@@ -9,6 +9,8 @@ import MyButton from './components/ui/button/MyButton';
 import { usePosts } from './hooks/usePosts';
 import { PostService } from './API/PostService';
 
+const POSTS_LOAD_DELAY_MS = 2000;
+
 export default function App() {
   // console.log('App component rendered at:   ', new Date().toISOString());
 
@@ -16,24 +18,35 @@ export default function App() {
   const [filter, setFilter] = useState({ sort: '', query: '' });
   const [modal, setModal] = useState(false);
   const sortedAndSearchedPosts = usePosts(posts, filter.sort, filter.query);
+  const [isPostLoading, setIsPostLoading] = useState(true);
 
-  const fetchPosts = useCallback(async () => {
-    const data = await PostService.getAll();
-    setPosts(data);
+  const fetchPostsWithMinDelay = useCallback(async () => {
+    const [data] = await Promise.all([
+      PostService.getAll(),
+      new Promise((resolve) => setTimeout(resolve, POSTS_LOAD_DELAY_MS)),
+    ]);
+    return data;
   }, []);
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const data = await PostService.getAll();
-      if (!cancelled) {
-        setPosts(data);
+    void (async () => {
+      setIsPostLoading(true);
+      try {
+        const data = await fetchPostsWithMinDelay();
+        if (!cancelled) {
+          setPosts(data);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsPostLoading(false);
+        }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [fetchPostsWithMinDelay]);
 
   const createPost = (newPost) => {
     setPosts([...posts, newPost]);
@@ -46,7 +59,6 @@ export default function App() {
 
   return (
     <div className="App">
-      <button onClick={fetchPosts}>GET POSTS</button>
       <MyButton style={{ marginTop: 30 }} onClick={() => setModal(true)}>
         Создать пост
       </MyButton>
@@ -57,11 +69,15 @@ export default function App() {
 
       <PostFilter filter={filter} setFilter={setFilter} />
 
-      <PostList
-        removePost={removePost}
-        posts={sortedAndSearchedPosts}
-        title="Posts from jsonplaceholder.typicode.com"
-      />
+      {isPostLoading ? (
+        <h1>Идёт загрузка...</h1>
+      ) : (
+        <PostList
+          removePost={removePost}
+          posts={sortedAndSearchedPosts}
+          title="Posts from jsonplaceholder.typicode.com"
+        />
+      )}
     </div>
   );
 }
