@@ -8,6 +8,7 @@ import PostFilter from './components/PostFilter';
 import MyButton from './components/ui/button/MyButton';
 import { usePosts } from './hooks/usePosts';
 import { PostService } from './API/PostService';
+import Loader from './components/ui/Loader/Loader';
 
 const POSTS_LOAD_DELAY_MS = 2000;
 
@@ -70,7 +71,7 @@ export default function App() {
       <PostFilter filter={filter} setFilter={setFilter} />
 
       {isPostLoading ? (
-        <h1>Идёт загрузка...</h1>
+        <Loader />
       ) : (
         <PostList
           removePost={removePost}
