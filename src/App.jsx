@@ -10,7 +10,7 @@ import { usePosts } from './hooks/usePosts';
 import { PostService } from './API/PostService';
 import Loader from './components/ui/Loader/Loader';
 
-const POSTS_LOAD_DELAY_MS = 2000;
+const POSTS_LOAD_DELAY_MS = 200;
 
 export default function App() {
   // console.log('App component rendered at:   ', new Date().toISOString());
