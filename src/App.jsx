@@ -9,6 +9,7 @@ import MyButton from './components/ui/button/MyButton';
 import { usePosts } from './hooks/usePosts';
 import { PostService } from './API/PostService';
 import Loader from './components/ui/Loader/Loader';
+import { useFetching } from './hooks/useFetching';
 
 const POSTS_LOAD_DELAY_MS = 200;
 
@@ -19,35 +20,20 @@ export default function App() {
   const [filter, setFilter] = useState({ sort: '', query: '' });
   const [modal, setModal] = useState(false);
   const sortedAndSearchedPosts = usePosts(posts, filter.sort, filter.query);
-  const [isPostLoading, setIsPostLoading] = useState(true);
 
-  const fetchPostsWithMinDelay = useCallback(async () => {
+  const fetchPostsCallback = useCallback(async () => {
     const [data] = await Promise.all([
       PostService.getAll(),
       new Promise((resolve) => setTimeout(resolve, POSTS_LOAD_DELAY_MS)),
     ]);
-    return data;
+    setPosts(data);
   }, []);
 
+  const [fetchPosts, isPostLoading, postError] = useFetching(fetchPostsCallback);
+
   useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      setIsPostLoading(true);
-      try {
-        const data = await fetchPostsWithMinDelay();
-        if (!cancelled) {
-          setPosts(data);
-        }
-      } finally {
-        if (!cancelled) {
-          setIsPostLoading(false);
-        }
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [fetchPostsWithMinDelay]);
+    fetchPosts();
+  }, [fetchPosts]);
 
   const createPost = (newPost) => {
     setPosts([...posts, newPost]);
@@ -70,6 +56,7 @@ export default function App() {
 
       <PostFilter filter={filter} setFilter={setFilter} />
 
+      {postError && <h1>Произошла ошибка: {postError}</h1>}
       {isPostLoading ? (
         <Loader />
       ) : (
